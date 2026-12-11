@@ -1,0 +1,566 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Estrela Brasil Proteção Veicular | Amostra de página</title>
+<meta name="description" content="Amostra de página da Estrela Brasil Proteção Veicular. Pedidos de cotação para carro ou moto, com atendimento direto pelo consultor.">
+<link rel="icon" type="image/png" href="assets/favicon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,600;0,700;0,800;0,900;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azul:#002784; --azul-2:#0d2fa6; --azul-escuro:#001a5c; --azul-noite:#000f38;
+  --amarelo:#ffc400; --amarelo-2:#ffd633; --amarelo-escuro:#e0a400;
+  --texto:#101c3f; --texto-suave:#4b5878; --fundo:#f5f7ff; --branco:#ffffff;
+  --header-h:76px;
+  --sombra:0 18px 40px rgba(0,20,80,.14);
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{ scroll-behavior:smooth; scroll-snap-type:y proximity; scrollbar-width:none; -ms-overflow-style:none; }
+html::-webkit-scrollbar, body::-webkit-scrollbar{ display:none; }
+html.is-scrolling{ scroll-snap-type:none !important; scroll-behavior:auto !important; }
+body{
+  font-family:'Archivo',system-ui,-apple-system,Segoe UI,Roboto,sans-serif;
+  color:var(--texto); background:var(--fundo); line-height:1.6; overflow-x:hidden;
+}
+img{ max-width:100%; display:block; }
+a{ text-decoration:none; color:inherit; }
+button{ font-family:inherit; }
+section{ scroll-margin-top:var(--header-h); scroll-snap-align:start; }
+.wrap{ width:min(1140px,92%); margin:0 auto; }
+h1,h2,h3{ line-height:1.15; letter-spacing:-.01em; }
+.secao{ padding:84px 0; }
+.secao-titulo{ font-size:clamp(1.7rem,4vw,2.5rem); font-weight:900; text-align:center; }
+.secao-titulo em{ font-style:italic; color:var(--azul-2); }
+.secao-sub{ text-align:center; color:var(--texto-suave); max-width:640px; margin:12px auto 0; }
+.tag{
+  display:inline-block;
+  background:rgba(255,196,0,.16); color:var(--amarelo-escuro);
+  font-weight:800; font-size:.78rem; letter-spacing:.12em; text-transform:uppercase;
+  padding:6px 14px; border-radius:999px; margin-bottom:14px;
+}
+.centro{ text-align:center; }
+
+.btn{
+  display:inline-flex; align-items:center; justify-content:center; gap:10px;
+  font-weight:800; font-size:1rem; padding:15px 30px; border-radius:999px;
+  border:none; cursor:pointer; transition:transform .25s, box-shadow .25s; text-align:center;
+}
+.btn:hover{ transform:translateY(-2px); }
+.btn-amarelo{ background:linear-gradient(135deg,var(--amarelo-2),var(--amarelo)); color:#1a2547; box-shadow:0 10px 24px rgba(255,196,0,.38); }
+.btn-amarelo:hover{ box-shadow:0 14px 30px rgba(255,196,0,.5); }
+.btn-contorno{ background:transparent; color:#fff; border:2px solid rgba(255,255,255,.55); }
+.btn-contorno:hover{ border-color:#fff; background:rgba(255,255,255,.08); }
+.btn svg{ flex:0 0 auto; }
+.nota-demo{
+  margin-top:14px; font-size:.82rem; color:rgba(255,255,255,.7); font-weight:600;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.nota-demo::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--amarelo); }
+.nota-demo.clara{ color:var(--texto-suave); }
+
+.header{
+  position:fixed; inset:0 0 auto 0; height:var(--header-h); z-index:50;
+  display:flex; align-items:center;
+  background:rgba(0,23,84,.72); backdrop-filter:blur(12px);
+  transition:box-shadow .3s, background .3s;
+}
+.header.rolada{ background:rgba(0,18,68,.95); box-shadow:0 8px 28px rgba(0,10,40,.35); }
+.header .wrap{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.marca{ display:flex; align-items:center; gap:12px; }
+.marca img{ width:42px; height:auto; }
+.marca-nome{ color:#fff; font-weight:900; font-style:italic; font-size:1.22rem; line-height:1; }
+.marca-nome small{ display:block; color:var(--amarelo); font-size:.72rem; font-weight:700; letter-spacing:.16em; text-transform:uppercase; font-style:normal; margin-top:3px; }
+.menu{ display:flex; gap:26px; list-style:none; }
+.menu a{ color:rgba(255,255,255,.88); font-weight:700; font-size:.95rem; position:relative; padding:6px 0; }
+.menu a::after{ content:""; position:absolute; left:0; bottom:0; height:3px; width:0; background:var(--amarelo); border-radius:2px; transition:width .28s; }
+.menu a:hover::after{ width:100%; }
+.hamburguer{ display:none; background:none; border:none; cursor:pointer; padding:8px; }
+.hamburguer span{ display:block; width:26px; height:3px; background:#fff; border-radius:2px; margin:5px 0; transition:.3s; }
+.menu-mobile{
+  position:fixed; inset:var(--header-h) 0 auto 0; z-index:49;
+  background:rgba(0,18,68,.98); backdrop-filter:blur(14px);
+  transform:translateY(-110%); transition:transform .4s cubic-bezier(.22,.9,.3,1);
+  padding:10px 0 26px;
+}
+.menu-mobile.aberto{ transform:translateY(0); }
+.menu-mobile a{ display:block; color:#fff; font-weight:700; font-size:1.1rem; padding:15px 6%; border-bottom:1px solid rgba(255,255,255,.08); }
+.menu-mobile a:last-child{ border-bottom:none; color:var(--amarelo); }
+body.menu-aberto{ overflow:hidden; }
+body.menu-aberto .hamburguer span:nth-child(1){ transform:translateY(8px) rotate(45deg); }
+body.menu-aberto .hamburguer span:nth-child(2){ opacity:0; }
+body.menu-aberto .hamburguer span:nth-child(3){ transform:translateY(-8px) rotate(-45deg); }
+
+.hero{
+  position:relative; color:#fff; overflow:hidden;
+  background:
+    radial-gradient(900px 500px at 85% -10%, rgba(255,196,0,.16), transparent 60%),
+    radial-gradient(700px 500px at -10% 110%, rgba(32,84,220,.55), transparent 60%),
+    linear-gradient(160deg,#06227f 0%, var(--azul) 45%, var(--azul-escuro) 100%);
+  padding:calc(var(--header-h) + 58px) 0 90px;
+}
+.hero::before{
+  content:""; position:absolute; inset:0; opacity:.5; pointer-events:none;
+  background-image:
+    radial-gradient(2px 2px at 12% 22%, rgba(255,255,255,.8), transparent 60%),
+    radial-gradient(1.6px 1.6px at 32% 68%, rgba(255,255,255,.6), transparent 60%),
+    radial-gradient(2px 2px at 58% 18%, rgba(255,255,255,.7), transparent 60%),
+    radial-gradient(1.5px 1.5px at 76% 46%, rgba(255,255,255,.55), transparent 60%),
+    radial-gradient(2px 2px at 90% 76%, rgba(255,255,255,.65), transparent 60%),
+    radial-gradient(1.5px 1.5px at 45% 86%, rgba(255,255,255,.5), transparent 60%);
+}
+.hero .wrap{ display:grid; grid-template-columns:1.15fr .85fr; gap:44px; align-items:center; position:relative; }
+.hero h1{ font-size:clamp(2.1rem,4.6vw,3.4rem); font-weight:900; }
+.hero h1 em{ font-style:italic; color:var(--amarelo); }
+.hero p.sub{ margin:18px 0 28px; font-size:1.1rem; color:rgba(255,255,255,.85); max-width:540px; }
+.hero-botoes{ display:flex; gap:14px; flex-wrap:wrap; }
+.hero-chips{ display:flex; gap:10px; flex-wrap:wrap; margin-top:30px; }
+.chip{
+  background:rgba(255,255,255,.1); border:1px solid rgba(255,255,255,.22);
+  color:#fff; font-size:.85rem; font-weight:700; padding:8px 15px; border-radius:999px;
+  display:inline-flex; align-items:center; gap:8px;
+}
+.chip::before{ content:""; width:7px; height:7px; border-radius:50%; background:var(--amarelo); }
+.hero-estrela{ position:relative; text-align:center; }
+.hero-estrela img{ width:min(340px,72%); margin:0 auto; filter:drop-shadow(0 24px 44px rgba(0,0,0,.4)); animation:flutuar 5.5s ease-in-out infinite; }
+@keyframes flutuar{ 0%,100%{ transform:translateY(0) rotate(-2deg);} 50%{ transform:translateY(-16px) rotate(2deg);} }
+
+.faixa{
+  background:linear-gradient(90deg,var(--amarelo),var(--amarelo-2));
+  overflow:hidden; padding:13px 0; transform:rotate(-1.2deg) scale(1.02);
+  margin:-26px 0 0; position:relative; z-index:5;
+  box-shadow:0 10px 26px rgba(224,164,0,.35);
+}
+.faixa-trilho{ display:flex; width:max-content; animation:rolar 22s linear infinite; }
+.faixa span{
+  color:#17224e; font-weight:900; font-style:italic; font-size:.98rem;
+  letter-spacing:.06em; text-transform:uppercase; white-space:nowrap;
+  display:inline-flex; align-items:center; gap:18px; padding-right:18px;
+}
+.faixa span::after{ content:"★"; color:#17224e; font-size:.85rem; }
+@keyframes rolar{ to{ transform:translateX(-50%);} }
+
+.dupla-grid{ display:grid; grid-template-columns:1fr 1fr; gap:22px; margin-top:48px; }
+.card{
+  background:var(--branco); border-radius:22px; padding:34px 30px;
+  box-shadow:var(--sombra); display:flex; flex-direction:column; border:1px solid #e7ecfb;
+}
+.card h3{ font-size:1.3rem; font-weight:900; margin:16px 0 10px; }
+.card p{ color:var(--texto-suave); font-size:.96rem; margin-bottom:10px; }
+.card .btn{ margin-top:auto; width:100%; }
+.card .btn-area{ margin-top:auto; padding-top:14px; }
+.icone{
+  width:56px; height:56px; border-radius:16px; display:flex; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,var(--azul-2),var(--azul)); color:var(--amarelo);
+}
+.icone svg{ width:28px; height:28px; }
+
+#como-funciona{ background:linear-gradient(180deg,#eef2ff, var(--fundo)); }
+.passos{ display:grid; grid-template-columns:repeat(4,1fr); gap:18px; margin-top:52px; }
+.passo{ background:var(--branco); border-radius:20px; padding:28px 22px; box-shadow:var(--sombra); text-align:center; border:1px solid #e7ecfb; }
+.passo b.num{
+  display:inline-flex; width:48px; height:48px; border-radius:50%; align-items:center; justify-content:center;
+  background:linear-gradient(135deg,var(--amarelo-2),var(--amarelo)); color:#17224e;
+  font-weight:900; font-size:1.2rem; font-style:italic; margin-bottom:14px;
+}
+.passo h3{ font-size:1.02rem; margin-bottom:8px; }
+.passo p{ font-size:.88rem; color:var(--texto-suave); }
+
+.consultor-grid{ display:grid; grid-template-columns:.9fr 1.1fr; gap:52px; align-items:center; }
+.consultor-foto{ position:relative; }
+.consultor-foto img{ border-radius:26px; box-shadow:var(--sombra); width:100%; }
+.consultor-foto::after{
+  content:""; position:absolute; inset:14px -14px -14px 14px; border-radius:26px; z-index:-1;
+  background:linear-gradient(135deg,var(--amarelo-2),var(--amarelo)); opacity:.5;
+}
+.consultor-texto h2{ font-size:clamp(1.6rem,3.6vw,2.3rem); font-weight:900; margin-bottom:14px; }
+.consultor-texto h2 em{ color:var(--azul-2); font-style:italic; }
+.consultor-texto p{ color:var(--texto-suave); margin-bottom:14px; }
+.consultor-texto .forte{ color:var(--texto); font-weight:700; }
+
+#faq{ background:#eef2ff; }
+.faq-lista{ max-width:760px; margin:44px auto 0; display:grid; gap:14px; }
+.faq-lista details{ background:var(--branco); border-radius:16px; box-shadow:var(--sombra); padding:20px 24px; border:1px solid #e7ecfb; }
+.faq-lista summary{ cursor:pointer; font-weight:800; font-size:1rem; list-style:none; display:flex; justify-content:space-between; align-items:center; gap:14px; }
+.faq-lista summary::-webkit-details-marker{ display:none; }
+.faq-lista summary::after{ content:"+"; color:var(--azul-2); font-weight:900; font-size:1.4rem; transition:transform .25s; }
+.faq-lista details[open] summary::after{ transform:rotate(45deg); }
+.faq-lista details p{ margin-top:12px; color:var(--texto-suave); font-size:.94rem; }
+
+#contato{
+  background:
+    radial-gradient(700px 400px at 80% 0%, rgba(255,196,0,.18), transparent 60%),
+    linear-gradient(160deg,#06227f, var(--azul) 55%, var(--azul-escuro));
+  color:#fff; text-align:center;
+}
+#contato h2{ font-size:clamp(1.8rem,4.4vw,2.7rem); font-weight:900; }
+#contato h2 em{ color:var(--amarelo); font-style:italic; }
+#contato p{ color:rgba(255,255,255,.85); max-width:560px; margin:16px auto 30px; }
+#contato .hero-botoes{ justify-content:center; }
+
+.rodape{ background:#002784; color:rgba(255,255,255,.85); padding:44px 0 30px; text-align:center; }
+.rodape img.banner{ width:min(300px,70%); margin:0 auto 18px; border-radius:8px; }
+.rodape .amostra{
+  display:inline-block; background:rgba(255,196,0,.16); color:var(--amarelo);
+  border:1px solid rgba(255,196,0,.4); font-size:.75rem; font-weight:800;
+  letter-spacing:.1em; text-transform:uppercase; padding:6px 16px; border-radius:999px; margin-bottom:14px;
+}
+.rodape small{ display:block; margin-top:6px; color:rgba(255,255,255,.55); font-size:.8rem; }
+.assinatura{ margin-top:20px; padding-top:18px; border-top:1px solid rgba(255,255,255,.14); font-size:.85rem; }
+.assinatura a{ color:var(--amarelo); font-weight:700; }
+.assinatura a:hover{ text-decoration:underline; }
+
+.whats-flutuante{
+  position:fixed; right:20px; bottom:20px; z-index:60;
+  width:60px; height:60px; border-radius:50%;
+  background:linear-gradient(135deg,var(--amarelo-2),var(--amarelo));
+  display:flex; align-items:center; justify-content:center;
+  box-shadow:0 12px 28px rgba(224,164,0,.5);
+  opacity:0; pointer-events:none; transform:translateY(14px);
+  transition:opacity .3s, transform .3s;
+}
+.whats-flutuante.visivel{ opacity:1; pointer-events:auto; transform:none; animation:pulsar 2.6s ease-in-out infinite; }
+.whats-flutuante.visivel:hover{ transform:scale(1.08); }
+.whats-flutuante:hover{ transform:scale(1.08); }
+.whats-flutuante svg{ width:30px; height:30px; color:#17224e; }
+@keyframes pulsar{ 0%,100%{ box-shadow:0 12px 28px rgba(224,164,0,.5), 0 0 0 0 rgba(255,196,0,.45);} 55%{ box-shadow:0 12px 28px rgba(224,164,0,.5), 0 0 0 16px rgba(255,196,0,0);} }
+
+.toast{
+  position:fixed; left:50%; bottom:96px; transform:translate(-50%, 24px); z-index:70;
+  background:#0a1c5e; color:#fff; border:1px solid rgba(255,196,0,.5);
+  border-radius:16px; padding:16px 20px; max-width:min(430px, 88vw);
+  box-shadow:0 18px 44px rgba(0,10,50,.5); font-size:.92rem; line-height:1.5;
+  opacity:0; pointer-events:none; transition:opacity .3s, transform .3s;
+}
+.toast.visivel{ opacity:1; transform:translate(-50%, 0); pointer-events:auto; }
+.toast b{ color:var(--amarelo); display:block; margin-bottom:4px; }
+.toast button{
+  position:absolute; top:8px; right:10px; background:none; border:none; color:rgba(255,255,255,.7);
+  font-size:1.1rem; cursor:pointer; padding:4px;
+}
+
+.reveal{ opacity:0; transform:translateY(26px); transition:opacity .7s ease, transform .7s cubic-bezier(.22,.9,.3,1); }
+.reveal.visivel{ opacity:1; transform:none; }
+@media (prefers-reduced-motion: reduce){
+  .reveal{ transition:none; opacity:1; transform:none; }
+  .hero-estrela img, .whats-flutuante{ animation:none; }
+  .card, .btn{ transition:none; }
+  .toast{ transition:none; }
+}
+
+@media (max-width: 960px){
+  .hero .wrap{ grid-template-columns:1fr; text-align:center; }
+  .hero p.sub{ margin-left:auto; margin-right:auto; }
+  .hero-botoes, .hero-chips{ justify-content:center; }
+  .hero-estrela{ order:-1; }
+  .hero-estrela img{ width:min(220px,55%); }
+  .dupla-grid, .consultor-grid{ grid-template-columns:1fr; gap:30px; }
+  .consultor-foto{ max-width:420px; margin:0 auto; }
+  .passos{ grid-template-columns:1fr 1fr; }
+  .menu{ display:none; }
+  .hamburguer{ display:block; }
+}
+@media (max-width: 560px){
+  .secao{ padding:64px 0; }
+  .passos{ grid-template-columns:1fr; }
+  .faixa{ transform:rotate(0) scale(1); margin-top:-18px; }
+}
+</style>
+</head>
+<body>
+
+<header class="header" id="topo">
+  <div class="wrap">
+    <a class="marca" href="#inicio" data-scroll>
+      <img src="assets/estrela.png" alt="Estrela Brasil">
+      <span class="marca-nome">Estrela Brasil<small>proteção veicular</small></span>
+    </a>
+    <nav>
+      <ul class="menu">
+        <li><a href="#inicio" data-scroll>Início</a></li>
+        <li><a href="#protecao" data-scroll>Proteção</a></li>
+        <li><a href="#cotacao" data-scroll>Cotação</a></li>
+        <li><a href="#como-funciona" data-scroll>Como funciona</a></li>
+        <li><a href="#consultor" data-scroll>Consultor</a></li>
+        <li><a href="#contato" data-scroll>Contato</a></li>
+      </ul>
+    </nav>
+    <button class="hamburguer" id="hamburguer" aria-label="Abrir menu"><span></span><span></span><span></span></button>
+  </div>
+</header>
+<nav class="menu-mobile" id="menuMobile">
+  <a href="#inicio" data-scroll>Início</a>
+  <a href="#protecao" data-scroll>Proteção</a>
+  <a href="#cotacao" data-scroll>Cotação</a>
+  <a href="#como-funciona" data-scroll>Como funciona</a>
+  <a href="#consultor" data-scroll>Consultor</a>
+  <a href="#contato" data-scroll>Contato</a>
+</nav>
+
+<section class="hero" id="inicio">
+  <div class="wrap">
+    <div class="reveal">
+      <span class="tag">Estrela Brasil · Proteção Veicular</span>
+      <h1>Proteção para seu <em>carro e sua moto</em>, com atendimento de verdade</h1>
+      <p class="sub">Proteção para o seu veículo com atendimento direto: você pede a cotação pelo WhatsApp e conversa com o consultor, sem compromisso.</p>
+      <div class="hero-botoes">
+        <button type="button" class="btn btn-amarelo btn-demo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+          Pedir cotação no WhatsApp
+        </button>
+        <a class="btn btn-contorno" href="#cotacao" data-scroll>Ver como funciona</a>
+      </div>
+      <div class="hero-chips">
+        <span class="chip">Carros e motos</span>
+        <span class="chip">Cotação pelo WhatsApp</span>
+        <span class="chip">Atendimento direto</span>
+      </div>
+      <span class="nota-demo">Amostra em modo demonstração: os botões não abrem conversa real.</span>
+    </div>
+    <div class="hero-estrela reveal">
+      <img src="assets/estrela.png" alt="Estrela Brasil Proteção Veicular">
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true">
+  <div class="faixa-trilho">
+    <span>Proteção veicular</span><span>Carros e motos</span><span>Cotação pelo WhatsApp</span><span>Atendimento direto</span><span>Estrela Brasil</span><span>Sem compromisso</span>
+    <span>Proteção veicular</span><span>Carros e motos</span><span>Cotação pelo WhatsApp</span><span>Atendimento direto</span><span>Estrela Brasil</span><span>Sem compromisso</span>
+  </div>
+</div>
+
+<section class="secao" id="protecao">
+  <div class="wrap">
+    <div class="centro reveal">
+      <span class="tag">O que é</span>
+      <h2 class="secao-titulo">Proteção veicular, <em>em poucas palavras</em></h2>
+      <p class="secao-sub">Proteção veicular é um sistema de mutualismo: um grupo de pessoas se une e divide entre si os custos dos imprevistos com os veículos. Por funcionar como associação, costuma ser uma alternativa mais acessível para proteger o carro ou a moto. As coberturas e condições exatas são apresentadas pelo consultor na cotação.</p>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="cotacao" style="background:linear-gradient(180deg,#eef2ff,var(--fundo));">
+  <div class="wrap">
+    <div class="centro reveal">
+      <span class="tag">Cotação</span>
+      <h2 class="secao-titulo">Peça cotação para <em>carro ou moto</em></h2>
+      <p class="secao-sub">Escolha o tipo de veículo e clique no botão. Na página final, o botão abre o WhatsApp do consultor já com uma mensagem pronta.</p>
+    </div>
+    <div class="dupla-grid">
+      <div class="card reveal">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M5 11l1.5-4.5A2 2 0 0 1 8.4 5h7.2a2 2 0 0 1 1.9 1.5L19 11m-14 0h14a2 2 0 0 1 2 2v4h-2.5m-13.5 0H3v-4a2 2 0 0 1 2-2zm1.5 6a1.5 1.5 0 1 0 0-3m11 3a1.5 1.5 0 1 0 0-3"/><circle cx="7" cy="16" r="1.5"/><circle cx="17" cy="16" r="1.5"/></svg></div>
+        <h3>Cotação para carro</h3>
+        <p>Você informa os dados do seu carro e o consultor apresenta as coberturas e os valores disponíveis para o seu caso.</p>
+        <p>Você confirma todas as condições com ele antes de decidir, sem compromisso.</p>
+        <div class="btn-area"><button type="button" class="btn btn-amarelo btn-demo">Cotação para carro</button></div>
+      </div>
+      <div class="card reveal">
+        <div class="icone"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="5.5" cy="17" r="3"/><circle cx="18.5" cy="17" r="3"/><path d="M8.5 17h4l2.5-6h2.5M12 7h2.5l1.5 4M5.5 17l3-7h3"/></svg></div>
+        <h3>Cotação para moto</h3>
+        <p>O mesmo cuidado para quem roda de moto, no uso diário ou no trabalho.</p>
+        <p>Coberturas e valores são confirmados diretamente com o consultor, antes de qualquer decisão.</p>
+        <div class="btn-area"><button type="button" class="btn btn-amarelo btn-demo">Cotação para moto</button></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="como-funciona">
+  <div class="wrap">
+    <div class="centro reveal">
+      <span class="tag">Simples assim</span>
+      <h2 class="secao-titulo">Como funciona o <em>pedido de cotação</em></h2>
+      <p class="secao-sub">Nada de robô: quem atende é o consultor, do primeiro contato até a decisão.</p>
+    </div>
+    <div class="passos">
+      <div class="passo reveal"><b class="num">1</b><h3>Escolha o veículo</h3><p>Carro ou moto: cada cotação é montada para o seu caso.</p></div>
+      <div class="passo reveal"><b class="num">2</b><h3>Clique no botão</h3><p>O botão abre o WhatsApp do consultor com a mensagem já pronta.</p></div>
+      <div class="passo reveal"><b class="num">3</b><h3>Converse com o Rafael</h3><p>Ele apresenta as coberturas e os valores disponíveis para o seu veículo.</p></div>
+      <div class="passo reveal"><b class="num">4</b><h3>Decida com calma</h3><p>Confirme as condições e escolha com tranquilidade, sem compromisso.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="consultor">
+  <div class="wrap consultor-grid">
+    <div class="consultor-foto reveal">
+      <img src="assets/rafael-consultor.jpg" alt="Rafael Santos, consultor autorizado Estrela Brasil">
+    </div>
+    <div class="consultor-texto reveal">
+      <span class="tag">Atendimento direto</span>
+      <h2>Quem atende você é o <em>Rafael Santos</em></h2>
+      <p>Consultor autorizado Estrela Brasil, o Rafael cuida de cada cotação pessoalmente: apresenta coberturas e valores, tira dúvidas e acompanha você depois.</p>
+      <p class="forte">Sem robô: você conversa com uma pessoa de verdade, direto no WhatsApp.</p>
+      <div class="hero-botoes">
+        <button type="button" class="btn btn-amarelo btn-demo">
+          <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+          Falar com o Rafael
+        </button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="faq">
+  <div class="wrap">
+    <div class="centro reveal">
+      <span class="tag">Dúvidas frequentes</span>
+      <h2 class="secao-titulo">Perguntas e <em>respostas</em></h2>
+    </div>
+    <div class="faq-lista">
+      <details class="reveal"><summary>Proteção veicular é a mesma coisa que seguro?</summary><p>Não. A proteção veicular é oferecida por uma associação de mutualismo, em que os associados dividem os custos dos imprevistos. O consultor explica as diferenças e as condições na cotação.</p></details>
+      <details class="reveal"><summary>Quanto custa?</summary><p>Os valores dependem do veículo e das coberturas escolhidas. Por isso a cotação é individual: o Rafael apresenta tudo com clareza antes de você decidir, sem compromisso.</p></details>
+      <details class="reveal"><summary>Meu veículo pode ser protegido?</summary><p>Carro ou moto, de uso pessoal ou de trabalho: conte o seu caso na cotação e o consultor confirma as condições disponíveis para você.</p></details>
+      <details class="reveal"><summary>Como peço minha cotação?</summary><p>Clique em um botão desta página: ele abre o WhatsApp do consultor com a mensagem pronta. Você só confirma o envio.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="secao" id="contato">
+  <div class="wrap reveal">
+    <h2>Pronto para pedir <em>sua cotação?</em></h2>
+    <p>Na página final, o botão abaixo abre o WhatsApp do consultor com a mensagem pronta. Atendimento direto, sem compromisso.</p>
+    <div class="hero-botoes">
+      <button type="button" class="btn btn-amarelo btn-demo">
+        <svg width="20" height="20" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+        Pedir cotação agora
+      </button>
+    </div>
+    <span class="nota-demo">Modo demonstração: nenhum contato real é aberto nesta amostra.</span>
+  </div>
+</section>
+
+<footer class="rodape">
+  <div class="wrap">
+    <img class="banner" src="assets/logo-banner.jpg" alt="Estrela Brasil proteção veicular">
+    <span class="amostra">Site de amostra</span>
+    <small>Página de demonstração. Coberturas, valores e condições são confirmados diretamente com o consultor.</small>
+    <div class="assinatura">Site criado por <a href="https://umbertosalgado.github.io/portfolio/" target="_blank" rel="noopener">Richardson Salgado · Web desenvolvedor</a></div>
+  </div>
+</footer>
+
+<a class="whats-flutuante" href="#contato" data-scroll aria-label="Pedir cotação">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.6 0-3.1-.4-4.4-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.6-6.1c-.3-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1-.2.3-.6.8-.8 1-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4 0-.5.1-.7l.4-.5c.1-.2.2-.3.3-.5s0-.4 0-.5c-.1-.1-.6-1.4-.8-1.9-.2-.5-.4-.4-.6-.4h-.5c-.2 0-.5.1-.7.3-.2.3-.9.9-.9 2.2s.9 2.5 1.1 2.7c.1.2 1.9 2.9 4.6 4 .6.3 1.1.4 1.5.6.6.2 1.2.2 1.6.1.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.6-.3z"/></svg>
+</a>
+
+<div class="toast" id="toastDemo" role="status">
+  <b>Modo demonstração</b>
+  Nesta amostra, o botão não abre conversa real. Na página final, ele abre o WhatsApp do consultor já com a mensagem de cotação pronta.
+  <button type="button" id="toastFechar" aria-label="Fechar aviso">✕</button>
+</div>
+
+<script>
+(function(){
+  "use strict";
+  var html = document.documentElement;
+  var HEADER_H = 76;
+  var animFrame = null;
+
+  function easeInOutCubic(t){ return t < 0.5 ? 4*t*t*t : 1 - Math.pow(-2*t + 2, 3)/2; }
+  function cancelarUsuario(){ pararAnimacao(); }
+  function pararAnimacao(){
+    if(animFrame){ cancelAnimationFrame(animFrame); animFrame = null; }
+    html.classList.remove('is-scrolling');
+    window.removeEventListener('wheel', cancelarUsuario);
+    window.removeEventListener('touchstart', cancelarUsuario);
+    window.removeEventListener('keydown', cancelarUsuario);
+  }
+  function rolarAte(el, hash){
+    var alvoY = el.getBoundingClientRect().top + window.scrollY - HEADER_H + 2;
+    alvoY = Math.max(0, Math.min(alvoY, html.scrollHeight - window.innerHeight));
+    var inicioY = window.scrollY;
+    var dist = alvoY - inicioY;
+    if(Math.abs(dist) < 2){ if(hash) history.replaceState(null, '', hash); return; }
+    var dur = Math.max(500, Math.min(1200, Math.abs(dist) * 0.45));
+    pararAnimacao();
+    html.classList.add('is-scrolling');
+    window.addEventListener('wheel', cancelarUsuario, {passive:true});
+    window.addEventListener('touchstart', cancelarUsuario, {passive:true});
+    window.addEventListener('keydown', cancelarUsuario);
+    var t0 = performance.now();
+    function passo(agora){
+      var t = Math.min(1, (agora - t0) / dur);
+      window.scrollTo(0, inicioY + dist * easeInOutCubic(t));
+      if(t < 1){ animFrame = requestAnimationFrame(passo); }
+      else { pararAnimacao(); if(hash) history.replaceState(null, '', hash); }
+    }
+    animFrame = requestAnimationFrame(passo);
+  }
+
+  var menuMobile = document.getElementById('menuMobile');
+  var hamburguer = document.getElementById('hamburguer');
+  hamburguer.addEventListener('click', function(){
+    var aberto = menuMobile.classList.toggle('aberto');
+    document.body.classList.toggle('menu-aberto', aberto);
+    hamburguer.setAttribute('aria-label', aberto ? 'Fechar menu' : 'Abrir menu');
+  });
+  function fecharMenu(){
+    menuMobile.classList.remove('aberto');
+    document.body.classList.remove('menu-aberto');
+  }
+
+  document.querySelectorAll('a[data-scroll]').forEach(function(a){
+    a.addEventListener('click', function(e){
+      var hash = a.getAttribute('href');
+      if(!hash || hash.charAt(0) !== '#') return;
+      var el = document.querySelector(hash);
+      if(!el) return;
+      e.preventDefault();
+      var estavaAberto = menuMobile.classList.contains('aberto');
+      fecharMenu();
+      if(estavaAberto){ setTimeout(function(){ rolarAte(el, hash); }, 60); }
+      else { rolarAte(el, hash); }
+    });
+  });
+
+  var header = document.querySelector('.header');
+  function atualizarHeader(){ header.classList.toggle('rolada', window.scrollY > 24); }
+  window.addEventListener('scroll', atualizarHeader, {passive:true});
+  atualizarHeader();
+
+  var reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var reveals = document.querySelectorAll('.reveal');
+  if(reduceMotion || !('IntersectionObserver' in window)){
+    reveals.forEach(function(el){ el.classList.add('visivel'); });
+  } else {
+    var obs = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){
+        if(en.isIntersecting){ en.target.classList.add('visivel'); obs.unobserve(en.target); }
+      });
+    }, {threshold: 0.12});
+    reveals.forEach(function(el){ obs.observe(el); });
+  }
+
+  var flutuante = document.querySelector('.whats-flutuante');
+  if('IntersectionObserver' in window){
+    var obsH = new IntersectionObserver(function(entradas){
+      entradas.forEach(function(en){
+        flutuante.classList.toggle('visivel', !en.isIntersecting);
+      });
+    }, {threshold: 0.05});
+    obsH.observe(document.querySelector('.hero'));
+  } else {
+    flutuante.classList.add('visivel');
+  }
+
+  var toast = document.getElementById('toastDemo');
+  var toastTimer = null;
+  function mostrarToast(){
+    toast.classList.add('visivel');
+    if(toastTimer) clearTimeout(toastTimer);
+    toastTimer = setTimeout(function(){ toast.classList.remove('visivel'); }, 5000);
+  }
+  document.querySelectorAll('.btn-demo').forEach(function(b){
+    b.addEventListener('click', mostrarToast);
+  });
+  document.getElementById('toastFechar').addEventListener('click', function(){
+    toast.classList.remove('visivel');
+    if(toastTimer) clearTimeout(toastTimer);
+  });
+})();
+</script>
+</body>
+</html>
